@@ -1,0 +1,67 @@
+# Family Hub setup
+
+About 15 minutes, on a computer. The iPad only comes in at step 4.
+
+Google's screens change now and then, so a button may be worded slightly differently.
+
+## 1. Set up the Google side
+
+1. Go to https://script.google.com, signed in to the Google account that has your family calendar. Choose **New project** and name it Family Hub.
+2. Delete what is in the editor, paste in everything from `Code.gs`, and save.
+3. In **Project Settings** (the gear), check that the time zone is yours.
+4. Back in the editor, pick **setup** in the toolbar and press **Run**. Google asks for permission to use your calendar. Because this is your own script, it warns that the app isn't verified: choose **Advanced**, then **Go to Family Hub**, then **Allow**.
+5. The log at the bottom shows **Your family key**. Copy it.
+6. Choose **Deploy > New deployment**, then the gear, then **Web app**. Set **Execute as** to **Me** and **Who has access** to **Anyone**. Press **Deploy** and copy the web app address, which ends in `/exec`.
+
+"Anyone" lets the iPad reach the script without signing in. The script refuses any request without your family key.
+
+## 2. Put the app on GitHub Pages
+
+1. Make a new repository, for example `Family-Hub`, and upload `index.html` and `icon.png`.
+2. In **Settings > Pages**, publish from the `main` branch.
+
+Never put your family key or the connection link in the repository.
+
+## 3. Connect
+
+1. Open the GitHub Pages address and paste in the web app address and the family key.
+2. Choose which calendars to show, then add your people.
+3. In **Settings**, press **Copy connection link** and send it to the iPad.
+
+## 4. The iPad
+
+1. Open the connection link in **Safari**. Wait until your calendar appears.
+2. Tap **Share > Add to Home Screen**. If it offers **Open as Web App**, leave that on.
+3. Open Family Hub from the Home Screen.
+4. For an always-on screen, set **Settings > Display & Brightness > Auto-Lock** to **Never** and keep it plugged in.
+5. To keep small hands inside the app, turn on **Guided Access** under **Settings > Accessibility**.
+
+Use the connection link for phones too.
+
+## Good to know
+
+- **Someone else's calendar:** they share it with your Google account from Google Calendar. It then appears in the app's Settings.
+- **Who an event belongs to:** the people picked in the app, then a name in the title, then the calendar's owner, then Everyone.
+- **Tasks and people** live in your script, not in Google Calendar or Google Tasks.
+- **Updates:** the screen re-reads Google every 5 minutes.
+- **Lost device or leaked link:** run **resetKey** in the script. Every device then needs the new key.
+- **Reminders show on the screen.** They don't send an alert to your phone.
+
+## School days
+
+Edit a person and turn on **Goes to an Upper Grand elementary school**. Their column then shows the day number, or why there is no school. The week and month views show it too.
+
+For something like library day, add a task, choose **School days**, pick the day number, and turn on **Also show it the day before**.
+
+The dates come from the board's Elementary Cycle Day Calendar for 2026-27, which ends June 29, 2027. For the next year, add an entry to the `SCHOOL` list near the top of the script in `index.html`. The app doesn't know about snow days.
+
+## Chores
+
+- **Days of the week:** every week, or every 2, 3 or 4 weeks.
+- **After it's done:** stays on the screen until someone does it, then comes back a set number of days later.
+- **Taking turns:** pick two or more people. The turn changes each time the chore's week comes around, or each time an "After it's done" chore is ticked.
+
+## Updating
+
+1. **App:** upload the new `index.html` to GitHub, replacing the old one.
+2. **Script:** paste the new `Code.gs` over the old one and save. Then choose **Deploy > Manage deployments**, the pencil, **New version**, **Deploy**. This keeps the same address and key.
