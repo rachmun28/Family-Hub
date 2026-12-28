@@ -17,7 +17,7 @@ Google's screens change now and then, so a button may be worded slightly differe
 
 ## 2. Put the app on GitHub Pages
 
-1. Make a new repository, for example `Family-Hub`, and upload `index.html` and `icon.png`.
+1. Make a new repository, for example `Family-Hub`, and upload `index.html`, `icon.png` and the `fonts` folder.
 2. In **Settings > Pages**, publish from the `main` branch.
 
 Never put your family key or the connection link in the repository.
@@ -63,5 +63,9 @@ The dates come from the board's Elementary Cycle Day Calendar for 2026-27, which
 
 ## Updating
 
-1. **App:** upload the new `index.html` to GitHub, replacing the old one.
+1. **App:** upload the new `index.html` to GitHub, replacing the old one. If the `fonts` folder isn't there yet, upload it too.
 2. **Script:** paste the new `Code.gs` over the old one and save. Then choose **Deploy > Manage deployments**, the pencil, **New version**, **Deploy**. This keeps the same address and key.
+
+## The look
+
+The burrow window shows daylight from 7 am to 6 pm and the moon at night. The lettering is Macondo Swash Caps and Alegreya Sans, both under the SIL Open Font License (see `fonts`).
