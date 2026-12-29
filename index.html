@@ -496,12 +496,13 @@ function fitScreen(){
   if(sc){ // the look's scene: zoom out and show more to each side instead of cutting it off
     const vb=sc._vb||(sc._vb=sc.getAttribute('viewBox')),H=+vb.split(' ')[3],k=LOOK.fit;
     if(on&&view==='day'&&k){
-      const kx=LOOK.wide?innerWidth/1024:k,w=innerWidth/kx;
+      const kx=LOOK.wide?innerWidth/1024:(innerWidth/2-Math.round(innerWidth/2-512*k))/512, // joins land on a whole pixel, so no line shows
+        w=innerWidth/kx;
       // Move it down a little where the tabs would cover something. On a narrow screen it already sits lower.
       const dy=innerWidth>900&&LOOK.dy||0,m=LOOK.mini,g=sc.querySelector('.mini');
       if(g&&m){g.setAttribute('transform',`translate(${(512*(1-m/kx)).toFixed(1)} ${dy}) scale(${(m/kx).toFixed(3)} ${m/k})`);sc._mini=g}
       const up=g?0:dy/k;
-      sc.setAttribute('viewBox',`${(512-w/2).toFixed(1)} ${(-up).toFixed(1)} ${w.toFixed(1)} ${(H+up).toFixed(1)}`);sc.style.height=Math.round((H+up)*k)+'px';
+      sc.setAttribute('viewBox',`${(512-w/2).toFixed(3)} ${(-up).toFixed(1)} ${w.toFixed(3)} ${(H+up).toFixed(1)}`);sc.style.height=Math.round((H+up)*k)+'px';
     if(!sc._ms){ // a mirrored copy on either side, so wide scenery carries on
         sc._ms=1;const g=sc.querySelector('.sg');
         ['translate(1.5 0) scale(-1 1)','translate(2046.5 0) scale(-1 1)'].forEach(t=>{const c=g.cloneNode(true);c.setAttribute('transform',t);c.setAttribute('class','ms');Array.from(c.querySelectorAll('defs')).forEach(d=>d.remove());sc.insertBefore(c,g)});
