@@ -453,7 +453,7 @@ const SCHOOL=[{first:'2026-09-08',last:'2027-06-29',off:[
   ['2026-10-12','Thanksgiving'],['2026-10-26','PA day'],['2026-11-27','PA day'],['2026-12-21','Winter break','2027-01-01'],
   ['2027-01-29','PA day'],['2027-02-15','Family Day'],['2027-03-15','March break','2027-03-19'],['2027-03-26','Good Friday'],
   ['2027-03-29','Easter Monday'],['2027-05-24','Victoria Day'],['2027-06-04','PA day']]}];
-const VERSION=4, LOOKV=2;
+const VERSION=4, LOOKV=3;
 /* The town, for the weather and the flyers. The postal code is City Hall's. */
 const PLACE={name:'Guelph',lat:43.55,lon:-80.25,zone:'America/Toronto',post:'N1H3A1'};
 /* The family recipe site, on the same GitHub Pages address as this app. */
@@ -471,7 +471,7 @@ const add=(s,n)=>{const d=dt(s);d.setDate(d.getDate()+n);return ymd(d)};
 const today=()=>ymd(new Date());
 const dow=s=>dt(s).getDay();
 const fmt=(s,o)=>dt(s).toLocaleDateString('en-CA',o);
-const tm=ms=>new Date(ms).toLocaleTimeString('en-CA',{hour:'numeric',minute:'2-digit'}).replace(/:00/,'').replace(/\./g,'');
+const tm=ms=>new Date(ms).toLocaleTimeString('en-CA',{hour:'numeric',minute:'2-digit'}).replace(/:00/,'').replace(/\./g,'').toLowerCase();
 const hm=ms=>{const d=new Date(ms);return pad(d.getHours())+':'+pad(d.getMinutes())};
 const copy=o=>JSON.parse(JSON.stringify(o));
 /* A person's colour and its light and dark tints. Older iPads can't mix colours in CSS. */
@@ -497,13 +497,17 @@ function fitScreen(){
     const vb=sc._vb||(sc._vb=sc.getAttribute('viewBox')),H=+vb.split(' ')[3],k=LOOK.fit;
     if(on&&view==='day'&&k){
       const kx=LOOK.wide?innerWidth/1024:k,w=innerWidth/kx;
-      sc.setAttribute('viewBox',`${(512-w/2).toFixed(1)} 0 ${w.toFixed(1)} ${H}`);sc.style.height=Math.round(H*k)+'px';
+      // Move it down a little where the tabs would cover something. On a narrow screen it already sits lower.
+      const dy=innerWidth>900&&LOOK.dy||0,m=LOOK.mini,g=sc.querySelector('.mini');
+      if(g&&m){g.setAttribute('transform',`translate(${(512*(1-m/kx)).toFixed(1)} ${dy}) scale(${(m/kx).toFixed(3)} ${m/k})`);sc._mini=g}
+      const up=g?0:dy/k;
+      sc.setAttribute('viewBox',`${(512-w/2).toFixed(1)} ${(-up).toFixed(1)} ${w.toFixed(1)} ${(H+up).toFixed(1)}`);sc.style.height=Math.round((H+up)*k)+'px';
     if(!sc._ms){ // a mirrored copy on either side, so wide scenery carries on
         sc._ms=1;const g=sc.querySelector('.sg');
-        ['scale(-1 1)','translate(2048 0) scale(-1 1)'].forEach(t=>{const c=g.cloneNode(true);c.setAttribute('transform',t);c.setAttribute('class','ms');Array.from(c.querySelectorAll('defs')).forEach(d=>d.remove());sc.insertBefore(c,g)});
+        ['translate(1.5 0) scale(-1 1)','translate(2046.5 0) scale(-1 1)'].forEach(t=>{const c=g.cloneNode(true);c.setAttribute('transform',t);c.setAttribute('class','ms');Array.from(c.querySelectorAll('defs')).forEach(d=>d.remove());sc.insertBefore(c,g)});
       }
-      $('#scene').style.height=Math.round(H*k)+(innerWidth<=900?44:0)+'px';
-    }else if(sc.getAttribute('viewBox')!==vb||sc.style.height){sc.setAttribute('viewBox',vb);sc.style.height='';$('#scene').style.height=''}
+      $('#scene').style.height=Math.round((H+up)*k)+(innerWidth<=900?44:0)+'px';
+    }else if(sc.getAttribute('viewBox')!==vb||sc.style.height){sc.setAttribute('viewBox',vb);sc.style.height='';$('#scene').style.height='';if(sc._mini)sc._mini.removeAttribute('transform')}
   }
   else $('#scene').style.height='';
   const el=$('#main .cols')||$('#main .week')||$('#main .month');
@@ -842,7 +846,7 @@ function shower(what){
 
 /* ===== drawing ===== */
 const BOX='<svg class="box" viewBox="0 0 34 34" aria-hidden="true"><path class="fr" d="M17 11c-4-4-12-2-12 7 0 8 6 13 12 11 6 2 12-3 12-11 0-9-8-11-12-7z"/><path d="M17 11c0-4 2-7 5-8"/><path class="ck" d="M11 19.500l4.500 4.500 7.500-8"/></svg>';
-const evHtml=(e,day,c)=>{const i=D.events.indexOf(e);return `<button class="ev${!e.allDay&&e.end<Date.now()?' past':''}" style="${cv(c)}" data-act="event" data-i="${i}"><time>${esc(when(e,day))}</time><b>${esc(e.title)}</b>${e.location&&view==='day'?`<i>${esc(e.location)}</i>`:''}</button>`};
+const evHtml=(e,day,c)=>{const i=D.events.indexOf(e);return `<button class="ev${!e.allDay&&e.end<Date.now()?' past':''}" style="${cv(c)}" data-act="event" data-i="${i}"><time>${esc(when(e,day))}</time><b>${esc(e.title)}</b>${e.location&&view==='day'?`<i>${esc(e.location.split(',')[0])}</i>`:''}</button>`};
 function tkHtml({t,due,eve},c){
   const d=isDone(t,due),late=!d&&t.mode==='once'&&t.date&&t.date<due;
   const note=eve?'For tomorrow':late?'From '+fmt(t.date,{weekday:'short',month:'short',day:'numeric'}):'';
@@ -862,8 +866,9 @@ function dayHtml(){
   };
   const f=cur===n?feast(n):{};
   let h=(f.say?`<button class="cheer" data-act="cheer">${esc(f.say)}</button>`:'')+goHtml()+`<div class="cols">${D.people.map((p,i)=>col(p.id,p.name,pic(p.emoji),p.color,i)).join('')}${col(null,D.people.length?'Everyone':'Family','🏠',ALLC)}</div>`;
-  const up=[];
-  for(let i=1;i<14&&up.length<4;i++){const d=add(n,i);for(const e of eventsOn(d))if(up.length<4&&!up.some(u=>u.e===e))up.push({e,d})}
+  // A break that is already on, or one entered day by day, is listed once and not again as "tomorrow".
+  const up=[],same=(a,b)=>a.allDay&&b.allDay&&a.title.trim().toLowerCase()===b.title.trim().toLowerCase(),on=eventsOn(n);
+  for(let i=1;i<14&&up.length<4;i++){const d=add(n,i);for(const e of eventsOn(d))if(up.length<4&&!on.some(x=>x===e||same(x,e))&&!up.some(u=>u.e===e||same(u.e,e)))up.push({e,d})}
   const sn=[];
   if(kids().length)for(let i=1;i<=14&&!sn.length;i++){const d=add(n,i),D1=fmt(d,{weekday:'short',month:'short',day:'numeric'});
     if(isOff(n)&&SCH[d]&&SCH[d].day)sn.push(`<span><b>Back to school</b> ${esc(D1)}, Day ${SCH[d].day}</span>`);
@@ -1009,7 +1014,7 @@ function tickClock(){
   document.documentElement.classList.toggle('night',n.getHours()>=18||n.getHours()<7);
   ['winter','spring','summer','autumn'].forEach((k,i)=>document.documentElement.classList.toggle(k,Math.floor((n.getMonth()+1)%12/3)===i));
   skyNow();
-  put($('#clock'),esc(p[1])+(p[2]?`<small>${esc(p[2].replace(/\./g,''))}</small>`:''));
+  put($('#clock'),esc(p[1])+(p[2]?`<small>${esc(p[2].replace(/\./g,'').toLowerCase())}</small>`:''));
   $('#date').textContent=n.toLocaleDateString('en-CA',{weekday:'long',month:'long',day:'numeric'});
   $('#sync').textContent=sample||!lastSync?'':syncErr?`Offline. Last updated ${tm(lastSync)}`:pending?'Saving…':`Updated ${tm(lastSync)}`;
 }
