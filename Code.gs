@@ -72,6 +72,22 @@ function load_(prefix, all) {
     .map(function (k) { return JSON.parse(all[k]); })
     .sort(function (a, b) { return (a.order || 0) - (b.order || 0); });
 }
+var SETTINGS_ = ['runs', 'quick', 'carts'];
+function settings_(all) {
+  var out = {};
+  SETTINGS_.forEach(function (k) { if (all['s:' + k]) out[k] = JSON.parse(all['s:' + k]); });
+  return out;
+}
+// Adds to (or takes from) someone's stars. Does nothing if they were removed or don't collect them.
+function star_(p, id, n) {
+  var raw = /^[A-Za-z0-9-]{1,64}$/.test(id) && p.getProperty('p:' + id);
+  if (!raw) return false;
+  var x = JSON.parse(raw);
+  if (!x.stars && n > 0) return false;
+  x.got = Math.max(0, (x.got || 0) + n);
+  save_('p:', x);
+  return true;
+}
 function readOnly_(id) { return /#holiday@|#contacts@|#weeknum@|@import\.calendar\.google\.com$/.test(id); }
 function calendar_(id) {
   var c = CalendarApp.getCalendarById(String(id || ''));
@@ -139,14 +155,31 @@ var ACTIONS = {
       } catch (err) { problems.push(c.name); }
     });
     cals.forEach(function (c) { delete c.obj; });
-    return { version: 3, people: load_('p:', all), tasks: load_('t:', all), meals: load_('m:', all), groceries: load_('g:', all), calendars: cals, events: events, problems: problems };
+    return { version: 4, settings: settings_(all), people: load_('p:', all), tasks: load_('t:', all), meals: load_('m:', all), groceries: load_('g:', all), calendars: cals, events: events, problems: problems };
   },
 
   savePerson: function (a) {
     var name = str_(a.name, 40);
     if (!name) throw new Error('A person needs a name.');
-    save_('p:', { id: id_(a.id), name: name, emoji: str_(a.emoji, 16),
-      color: /^#[0-9a-fA-F]{6}$/.test(a.color) ? a.color : '#5B6472', school: !!a.school, order: +a.order || 0 });
+    var id = id_(a.id), old = JSON.parse(PropertiesService.getScriptProperties().getProperty('p:' + id) || '{}');
+    save_('p:', { id: id, name: name, emoji: str_(a.emoji, 16),
+      color: /^#[0-9a-fA-F]{6}$/.test(a.color) ? a.color : '#5B6472', school: !!a.school, order: +a.order || 0,
+      leave: /^\d\d:\d\d$/.test(a.leave || '') ? a.leave : '', bring: str_(a.bring, 200),
+      birthday: /^\d\d-\d\d$/.test(a.birthday || '') ? a.birthday : '',
+      stars: !!a.stars, goal: str_(a.goal, 60), cost: nums_([a.cost], 1, 500)[0] || 10, got: old.got || 0 });
+  },
+
+  addStars: function (a) {
+    var n = nums_([a.n], -500, 500)[0];
+    if (n) star_(PropertiesService.getScriptProperties(), id_(a.id), n);
+  },
+
+  // Small shared settings: who drives, the "We're out of" buttons, and which cart day is done.
+  saveSetting: function (a) {
+    if (SETTINGS_.indexOf(a.key) < 0) throw new Error('Unknown setting.');
+    var v = JSON.stringify(a.value == null ? null : a.value);
+    if (v.length > 8000) throw new Error('That is too much to save.');
+    PropertiesService.getScriptProperties().setProperty('s:' + a.key, v);
   },
 
   deletePerson: function (a) {
@@ -173,7 +206,7 @@ var ACTIONS = {
       mode: ['once', 'week', 'school', 'after'].indexOf(a.mode) >= 0 ? a.mode : 'once',
       days: nums_(a.days, 0, 6), cycle: nums_(a.cycle, 1, 5),
       weeks: nums_([a.weeks], 1, 4)[0] || 1, every: nums_([a.every], 1, 365)[0] || 14,
-      turns: (a.turns || []).slice(0, 20).map(id_), turn: old.turn || 0, eve: !!a.eve,
+      turns: (a.turns || []).slice(0, 20).map(id_), turn: old.turn || 0, eve: !!a.eve, swap: a.swap === 'time' ? 'time' : 'week',
       base: ymd_(a.base ? date_(a.base) : new Date()),
       done: old.done || {}, order: +a.order || 0 });
   },
@@ -183,8 +216,11 @@ var ACTIONS = {
     if (!raw) throw new Error('That task was removed on another device.');
     var t = JSON.parse(raw), day = ymd_(date_(a.date));
     var mode = mode_(t), was = !!t.done[day];
+    // A finished chore remembers who earned the star, so unticking takes it back from the same person.
+    if (was && !a.done && t.done[day] !== 1) star_(p, t.done[day], -1);
+    var mark = was ? t.done[day] : (a.done && a.who && star_(p, String(a.who), 1) ? String(a.who) : 1);
     if (mode === 'once') t.done = {};
-    if (a.done) t.done[day] = 1; else delete t.done[day];
+    if (a.done) t.done[day] = mark; else delete t.done[day];
     // Whose turn it is moves on when an "after it's done" chore is ticked, and back if it is unticked.
     if (mode === 'after' && was !== !!a.done) t.turn = (t.turn || 0) + (a.done ? 1 : -1);
     var cutoff = ymd_(new Date(Date.now() - 30 * 86400000)), latest = Object.keys(t.done).sort().pop();

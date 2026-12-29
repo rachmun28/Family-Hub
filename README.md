@@ -70,6 +70,35 @@ The **Food** tab holds both. Tap a day to plan a dinner: type anything, or pick 
 - **Prices** opens this week's Guelph flyers for that item on Flipp. It shows advertised deals, not every shelf price, and it isn't shown on very old iPads.
 - Planned dinners are kept for 60 days.
 
+Tap **We're out of…** for one-tap buttons such as milk and eggs. **Change these buttons** sets your own list.
+
+**Start cooking** on a recipe shows one large step at a time, with timers for any times it mentions. The timers need Family Hub to stay open with the volume up.
+
+## School mornings and stars
+
+Both are set per person: **Settings > People > Edit**.
+
+- **Leaves for school at:** on school days, a countdown and a packing checklist show from 75 minutes before. The checklist uses the coat and sweater levels, plus what you list under "Brings every day".
+- **Earns a star for each chore:** choose a reward and how many stars it takes. Unticking a chore takes the star back.
+- **Birthday:** month and day only, for the birthday banner.
+
+## Who's on
+
+Tap **Who's doing what?** or go to **Settings > Set up who's on**. Jobs such as dishes, bedtime, drop-off and pick-up can alternate by day, alternate by week, or be set for each weekday. Tap a job on the day screen to swap it for that day only. The normal pattern carries on the next day.
+
+Ordinary chores can alternate too: pick two or more people, then set the turn to change **Every time**.
+
+## Garbage carts
+
+1. On a computer, open Google Calendar. Beside **Other calendars** press **+**, then **From URL**, and paste the City's calendar link. Don't put that link in this repository, because it's tied to your address.
+2. In Family Hub, open **Settings**, tick the new calendar, set it to **Garbage carts** and save.
+
+The carts show from 3 pm the day before until noon on the day, or until someone taps **They're out**.
+
+## Holidays
+
+The app hangs decorations for birthdays, holidays, the first and last day of school and the first snow. Turn holidays off under **Settings > Look > Decorate for holidays**.
+
 ## Weather and what to wear
 
 Anyone with school days turned on gets a coat and sweater level at the top of their day. After 3 pm it shows tomorrow's. It goes by the coldest "feels like" between 8 am and 4 pm.
