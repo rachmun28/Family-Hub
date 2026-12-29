@@ -31,7 +31,7 @@ button{cursor:pointer;border:0;background:none;padding:0;text-align:inherit}
 h1,h2,h3,p{margin:0}
 h1,h2,h3{font-family:var(--story);font-weight:400}
 .btn{min-height:46px;padding:0 18px;border-radius:23px;font-weight:800;background:var(--card);border:2px solid var(--rim);text-align:center}
-.btn.main{background:var(--bad);color:#fff;border-color:var(--rim)}
+.btn.main{background:var(--btn,var(--bad));color:var(--btnt,#fff);border-color:var(--rim)}
 .btn.bad{border-color:var(--bad);color:var(--bad)}
 .btn:active{transform:scale(.97)}
 .btn:disabled{opacity:.5}
@@ -46,7 +46,7 @@ main{position:relative;z-index:1;padding-bottom:20px}
 #sign span:empty{display:none}
 .seg{display:flex;background:var(--card);border:2px solid var(--rim);border-radius:23px;overflow:hidden}
 .seg button{min-height:46px;padding:0 18px;font-weight:800}
-.seg button[aria-pressed=true]{background:var(--gold)}
+.seg button[aria-pressed=true]{background:var(--gold);color:var(--goldt,var(--ink))}
 .nav{display:inline-flex;align-items:center;background:var(--card);border:2px solid var(--rim);border-radius:25px;margin-bottom:14px}
 .nav h1{font-size:23px;line-height:1.05;text-align:center;padding:0 4px}
 .nav .btn{min-width:46px;padding:0 14px;border:0;background:none}
@@ -56,7 +56,7 @@ main{position:relative;z-index:1;padding-bottom:20px}
 #banner{margin-bottom:14px;position:relative;z-index:2;padding:10px 16px;border-radius:18px;background:var(--card);border:2px dashed var(--rim);display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 /* day */
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));grid-gap:14px;align-items:stretch}
-.col{background:var(--c);border-radius:50% 50% 12px 12px/117px 117px 12px 12px;box-shadow:0 0 0 4px #5C3418;padding:12px;display:flex;flex-direction:column;min-height:330px}
+.col{background:var(--c);border-radius:50% 50% 12px 12px/117px 117px 12px 12px;box-shadow:0 0 0 4px var(--post,#5C3418);padding:12px;display:flex;flex-direction:column;min-height:330px}
 .col>.top{color:var(--on);text-align:center;min-height:100px;padding:2px 14px 10px}
 .top .av{display:block;font-size:30px;line-height:1.1}
 .top h2{font-size:28px;line-height:1;overflow-wrap:anywhere}
@@ -85,7 +85,7 @@ main{position:relative;z-index:1;padding-bottom:20px}
 .sd{font-size:14px;font-weight:700;color:var(--soft)}
 .md .sd{float:right;line-height:1.6}
 .empty{color:var(--soft);padding:4px 10px}
-.next{margin:18px -20px -20px;padding:12px 34px;min-height:52px;background:var(--rim);border-top:6px solid #8D5629;color:var(--on);display:flex;gap:6px 24px;flex-wrap:wrap;align-items:baseline}
+.next{margin:18px -20px -20px;padding:12px 34px;min-height:52px;background:var(--base,var(--rim));border-top:6px solid var(--baseb,#8D5629);color:var(--on);display:flex;gap:6px 24px;flex-wrap:wrap;align-items:baseline}
 .next h3{font-size:22px;color:var(--gold)}
 .next .dot{border:2px solid var(--on)}
 .next b{font-weight:800}
@@ -139,7 +139,7 @@ a{color:var(--bad)}
 .gadd{display:flex}
 .gadd input{flex:1;font-size:19px}
 .gadd .btn{margin-left:8px}
-.ais{font-size:21px;margin:12px 0 0;color:#4E6528}
+.ais{font-size:21px;margin:12px 0 0;color:var(--leaf,#4E6528)}
 .got{display:flex;align-items:center;justify-content:space-between;margin-top:14px}
 .tk.gr{min-height:50px}
 .gr .t{font-size:19px}
@@ -169,7 +169,7 @@ select{padding-right:34px;text-overflow:ellipsis;background-image:linear-gradien
 .chips label{position:relative;display:grid;align-items:center;justify-items:center;justify-content:center;align-content:center;min-height:46px;min-width:46px;padding:0 13px;border:2px solid var(--line);border-radius:14px;font-weight:700}
 .chips.ico label{font-size:25px;padding:0 6px}
 .chips input,.sw input{position:absolute;opacity:0;top:0;left:0;width:100%;height:100%;margin:0;cursor:pointer}
-.chips label.on{border-color:var(--c,var(--accent));background:var(--t,#F3D79C)}
+.chips label.on{border-color:var(--c,var(--accent));background:var(--t,var(--tan))}
 .chips.col8 label{background:var(--c);color:transparent}
 .chips.col8 label.on{background:var(--c);color:#fff;border-color:var(--ink)}
 .chips label:has(:focus-visible),.sw:has(:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
@@ -197,12 +197,13 @@ select{padding-right:34px;text-overflow:ellipsis;background-image:linear-gradien
 #hearth{right:40px;top:86px;width:204px;height:334px}
 .night .sky{fill:#22365C}.night .sun{fill:#F4EFD8}.night .far{fill:#3F5A4A}.night .near{fill:#2C4236}
 .rain,.snow{display:none}.raining .rain,.snowing .snow{display:block}
-.grey .sky{fill:#C3CED3}.grey .sun{display:none}.night.grey .sky{fill:#2A3547}.snowing .far{fill:#E3EBEE}.snowing .near{fill:#F7FAFB}.night.snowing .far{fill:#7F92A6}.night.snowing .near{fill:#A3B3C2}
+.grey .sky{fill:#C3CED3}.grey .sun{display:none}.night.grey .sky{fill:#2A3547}.white .far{fill:#E3EBEE}.white .near{fill:#F7FAFB}.night.white .far{fill:#7F92A6}.night.white .near{fill:#A3B3C2}
 #wx{position:absolute;left:31%;top:216px;margin-left:45px;height:30px;padding:0 14px;line-height:27px;background:var(--card);border:2px solid var(--rim);border-radius:15px;font-size:16px;white-space:nowrap}
 #wx:empty,.v-hello #wx,.v-week #wx,.v-month #wx,.v-food #wx{display:none}
+.v-hello #stage,.v-week #stage,.v-month #stage,.v-food #stage{display:none}
 .v-day header{margin-bottom:188px}
 .v-hello main{padding-top:236px}
-.v-week #scene,.v-month #scene,.v-food #scene{height:76px;background:#7A4A26;border-bottom:7px solid #5C3418}
+.v-week #scene,.v-month #scene,.v-food #scene{height:76px;background:var(--top,#7A4A26);border-bottom:7px solid var(--post,#5C3418)}
 .v-week #scene svg,.v-month #scene svg,.v-food #scene svg,.v-week #sign,.v-month #sign,.v-food #sign{display:none}
 @media(min-width:901px){.nav{position:absolute;z-index:3;left:24px;top:16px;top:calc(env(safe-area-inset-top) + 16px)}main{position:static}.cols,.week,.month{position:relative;z-index:1}
  .v-day .col{min-height:calc(100vh - 328px)}.wd{min-height:calc(100vh - 120px)}.v-food .col{min-height:calc(100vh - 118px)}}
@@ -216,6 +217,26 @@ select{padding-right:34px;text-overflow:ellipsis;background-image:linear-gradien
  .v-week #scene,.v-month #scene,.v-food #scene{height:128px}
  .cols{grid-template-columns:1fr;grid-gap:18px}.col{min-height:0}.next{margin-left:-12px;margin-right:-12px;padding:12px 16px}
  .md{min-height:64px;padding:3px}.md .sd{display:none}.md .p{font-size:0;height:7px;padding:0;background:var(--c)}.nav h1{font-size:20px}.row{flex-wrap:wrap}}
+/* the other looks: each file in the looks folder brings its own scene, and everything in it scales with the screen */
+.looks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-gap:12px}
+.looks button{border:3px solid transparent;border-radius:14px;padding:4px;font-weight:700;font-size:16px;line-height:1.15;text-align:center}
+.looks button[aria-pressed=true]{border-color:var(--bad);background:var(--tan)}
+.looks img{display:block;width:100%;height:auto;border-radius:9px;margin-bottom:5px}
+.deco{pointer-events:none}.deco svg{display:block;width:100%}
+.deco .c{fill:var(--c)}.deco .l{fill:var(--l)}.deco .p{fill:var(--w)}.deco .cs{stroke:var(--c)}.deco .ls{stroke:var(--l)}
+.nt,.night .dy{display:none}.night .nt{display:block}
+.lk .v-day #scene,.lk .v-hello #scene{height:var(--h);background:var(--sky,var(--wall))}
+.lk .sc{left:0;top:0;width:100%;height:var(--h)}
+.lk #stage{position:absolute;left:0;top:0;width:100%}
+.lk #wx{margin:0;height:auto;padding:0;border:0;background:none;line-height:1.15;white-space:normal;font-size:1.8vw;font-weight:700}
+.lk #wx b{display:block;font-family:var(--story);font-weight:400;font-size:4vw;line-height:1.05}
+@media(min-width:561px){
+ .lk #sign{background:none;border:0;border-radius:0;padding:0;text-align:left;width:auto;left:3.3vw;top:8.4vw}
+ .lk #clock{font-size:8.6vw;line-height:.95}.lk #clock small{font-size:2.6vw}
+ .lk #sign b{font-size:2.75vw;line-height:1.15}.lk #sign span{color:inherit;font-size:14px}
+ .lk .v-day header{margin-bottom:calc(var(--x) - 62px)}}
+@media(min-width:561px) and (max-width:900px){.lk .v-day header{margin-bottom:calc(var(--x) - 28px)}.lk #scene .sc,.lk #stage{top:34px}.lk #sign{margin-top:34px}.lk #wx{margin-top:34px;font-size:16px}}
+@media(max-width:560px){.lk .sc{width:230vw;left:-65vw;height:calc(var(--h)*2.3)}.lk .v-day #scene,.lk .v-hello #scene{height:calc(var(--h)*2.3)}.lk #stage{display:none}}
 @media(prefers-reduced-motion:no-preference){.tk.pop .box{animation:pop .35s}@keyframes pop{50%{transform:scale(1.45)}}}
 @media(min-width:901px) and (max-width:1120px){.tk .tick{gap:7px}.tk .ic{font-size:23px}.tk .ed{width:30px}}
 @media(min-width:901px) and (max-width:1120px){header{gap:8px}header .btn{padding:0 14px}#views button{padding:0 13px}}
@@ -235,14 +256,15 @@ select{padding-right:34px;text-overflow:ellipsis;background-image:linear-gradien
 .nogap .next>*,.nogap #banner>*{margin-right:20px}
 .nogap .sw::before{margin-right:12px}
 </style>
+<style id="lookcss"></style>
 </head>
 <body class="v-hello">
 <div id="scene" aria-hidden="true">
-<svg id="beam" viewBox="0 0 1024 146" preserveAspectRatio="none"><path d="M0 0h1024v120C860 20 690 0 512 0S164 20 0 120z" fill="#7A4A26"/><path d="M0 120C164 20 334 0 512 0s348 20 512 120v26C860 46 690 22 512 22S164 46 0 146z" fill="#5C3418"/></svg>
+<div id="art"><svg id="beam" viewBox="0 0 1024 146" preserveAspectRatio="none"><path d="M0 0h1024v120C860 20 690 0 512 0S164 20 0 120z" fill="#7A4A26"/><path d="M0 120C164 20 334 0 512 0s348 20 512 120v26C860 46 690 22 512 22S164 46 0 146z" fill="#5C3418"/></svg>
 <svg id="hearth" viewBox="780 86 204 334"><path d="M784 420V150c0-40 44-60 98-60s98 20 98 60v270z" fill="#A87A52"/><g fill="none" stroke="#7E5534" stroke-width="3"><path d="M784 180h34M784 216h34M784 252h34M784 288h34M946 180h34M946 216h34M946 252h34M946 288h34M822 116l16 24M850 98l8 28M882 92v28M914 98l-8 28M942 116l-16 24"/></g><path d="M818 420V182c0-30 28-46 64-46s64 16 64 46v238z" fill="#2E1A10"/><path d="M882 138v26" stroke="#8B8B8B" stroke-width="3"/><path d="M860 168h44c4 22-6 32-22 32s-26-10-22-32z" fill="#59595E"/><path d="M862 168c4-14 36-14 40 0" fill="none" stroke="#8B8B8B" stroke-width="3"/><g transform="translate(308 50) scale(.65 .667)"><path d="M838 300c-6-34 18-40 16-66 18 10 20 24 20 34 6-10 10-22 8-34 22 14 38 38 26 66z" fill="#E8702A"/><path d="M856 300c-2-20 12-24 14-40 14 12 26 24 20 40z" fill="#FFCF5C"/></g><path d="M842 250h80v9h-80zM850 259h6v14h-6zM908 259h6v14h-6z" fill="#7A4A26"/></svg>
 <svg id="shelf" viewBox="590 108 170 122"><path d="M596 162h152v10H596z" fill="#5C3418"/><path d="M610 172v14M734 172v14" stroke="#5C3418" stroke-width="6"/><rect x="606" y="128" width="26" height="34" rx="5" fill="#C94B3B"/><rect x="608" y="120" width="22" height="9" fill="#F3E2BC"/><rect x="640" y="122" width="28" height="40" rx="5" fill="#E9B23C"/><rect x="642" y="114" width="24" height="9" fill="#F3E2BC"/><rect x="677" y="132" width="24" height="30" rx="5" fill="#6E8F48"/><rect x="679" y="125" width="20" height="8" fill="#F3E2BC"/><path d="M710 144h26v10a8 8 0 0 1-8 8h-10a8 8 0 0 1-8-8z" fill="#4D7C95"/><g stroke="#4F6B2C" stroke-width="3" stroke-linecap="round"><path d="M622 186v26M640 186v30M660 186v24M680 186v30M700 186v26M720 186v24"/></g><g fill="#7D9A45"><ellipse cx="622" cy="214" rx="6" ry="11"/><ellipse cx="640" cy="218" rx="6" ry="11"/><ellipse cx="680" cy="218" rx="6" ry="11"/><ellipse cx="720" cy="212" rx="6" ry="11"/></g><g fill="#F0E2C4"><circle cx="660" cy="214" r="8"/><circle cx="700" cy="216" r="8"/></g></svg>
 <svg id="porthole" viewBox="312 56 260 186"><ellipse cx="442" cy="142" rx="126" ry="82" fill="#6B3E1E"/><ellipse class="sky" cx="442" cy="142" rx="111" ry="68" fill="#F7C98C"/><circle class="sun" cx="478" cy="122" r="20" fill="#FFF0B8"/><path class="far" d="M336 162c40-24 74-20 106-4s74 6 107-8c-10 34-54 60-107 60s-94-20-106-48z" fill="#8FAE5D"/><path class="near" d="M350 182c50-18 120-2 188-10-20 24-54 38-96 38s-74-10-92-28z" fill="#64873F"/><g class="rain" stroke="#DCEBF5" stroke-width="2.500" stroke-linecap="round"><path d="M372 104l-4 12M398 92l-4 12M424 112l-4 12M462 96l-4 12M488 112l-4 12M514 100l-4 12M384 150l-4 12M412 164l-4 12M470 152l-4 12M500 164l-4 12M526 148l-4 12M350 134l-4 12"/></g><g class="snow" fill="#FFFFFF"><circle cx="366" cy="112" r="3.500"/><circle cx="392" cy="96" r="3"/><circle cx="418" cy="114" r="3.500"/><circle cx="464" cy="98" r="3"/><circle cx="492" cy="116" r="3.500"/><circle cx="518" cy="104" r="3"/><circle cx="380" cy="156" r="3"/><circle cx="410" cy="170" r="3.500"/><circle cx="468" cy="160" r="3.500"/><circle cx="504" cy="168" r="3"/><circle cx="532" cy="146" r="3"/><circle cx="350" cy="138" r="3"/></g><path d="M442 74v136M331 142h222" stroke="#6B3E1E" stroke-width="7"/><path d="M352 226h180v12H352z" fill="#5C3418"/><path d="M376 206h26l-4 20h-18z" fill="#B5562F"/><path d="M389 206c-14-8-14-22-6-28 2 10 6 14 6 28 0-16 6-22 16-24 2 12-6 20-16 24z" fill="#3F6B34"/></svg>
-<div id="wx"></div>
+</div><div id="stage"></div><div id="wx"></div>
 </div>
 <header id="head" hidden>
   <div class="seg" id="views"><button data-act="view" data-v="day">Day</button><button data-act="view" data-v="week">Week</button><button data-act="view" data-v="month">Month</button><button data-act="view" data-v="food">Food</button></div>
@@ -294,7 +316,7 @@ const SCHOOL=[{first:'2026-09-08',last:'2027-06-29',off:[
   ['2026-10-12','Thanksgiving'],['2026-10-26','PA day'],['2026-11-27','PA day'],['2026-12-21','Winter break','2027-01-01'],
   ['2027-01-29','PA day'],['2027-02-15','Family Day'],['2027-03-15','March break','2027-03-19'],['2027-03-26','Good Friday'],
   ['2027-03-29','Easter Monday'],['2027-05-24','Victoria Day'],['2027-06-04','PA day']]}];
-const VERSION=3;
+const VERSION=3, LOOKV=1;
 /* The town, for the weather and the flyers. The postal code is City Hall's. */
 const PLACE={name:'Guelph',lat:43.55,lon:-80.25,zone:'America/Toronto',post:'N1H3A1'};
 /* The family recipe site, on the same GitHub Pages address as this app. */
@@ -317,7 +339,36 @@ const hm=ms=>{const d=new Date(ms);return pad(d.getHours())+':'+pad(d.getMinutes
 const copy=o=>JSON.parse(JSON.stringify(o));
 /* A person's colour and its light and dark tints. Older iPads can't mix colours in CSS. */
 const pale=c=>'#'+[1,3,5].map(i=>Math.round(parseInt(c.slice(i,i+2),16)*.55+115).toString(16)).join('');
-const cv=c=>`--c:${c};--t:${c}24;--d:${c}57;--w:${pale(c)}`;
+const light=c=>'#'+[1,3,5].map(i=>Math.round(parseInt(c.slice(i,i+2),16)*.45+140).toString(16)).join('');
+const cv=k=>{const c=LOOK.dark?light(k):k;return `--c:${c};--t:${c}24;--d:${c}57;--w:${pale(c)};--l:${light(k)}`};
+/* ===== looks =====
+   Cosy Burrow is built in. The others load from the looks folder when they are chosen. */
+const LOOKS=[['burrow','Cosy Burrow'],['hearth','Hearthlight'],['door','Garden Door'],['dresser','Painted Dresser'],['hill','Under the Hill'],['garden','Hillside Garden'],['silver','Silver Wood'],['hall','Mountain Hall'],['map','Traveller\'s Map']];
+const BURROW={name:'burrow',scene:$('#art').innerHTML,color:'#7A4A26'},GOT={};
+let LOOK=BURROW,wanted='burrow';
+window.hubLook=(n,o)=>{o.name=n;GOT[n]=o};
+function dress(o){
+  LOOK=o;const h=document.documentElement,l=$('#lookcss');
+  Array.from(h.classList).forEach(k=>{if(k.slice(0,2)==='lk')h.classList.remove(k)});
+  if(o!==BURROW)h.classList.add('lk','lk-'+o.name);
+  l.textContent=o.css||'';$('#art').innerHTML=o.scene;$('meta[name=theme-color]').content=o.color;
+}
+/* Resolves true once the look is on, false if its file couldn't be fetched. */
+function putOn(n){
+  wanted=n;
+  if(n==='burrow'||GOT[n]){dress(n==='burrow'?BURROW:GOT[n]);return Promise.resolve(true)}
+  return new Promise(ok=>{
+    const e=document.createElement('script');e.src='looks/'+n+'.js?v='+LOOKV;
+    e.onload=()=>{if(wanted===n&&GOT[n])dress(GOT[n]);ok(!!GOT[n])};
+    e.onerror=()=>{e.remove();ok(false)};
+    document.head.appendChild(e);
+  });
+}
+/* The picture over someone's column: school kids get the kids' ones, everyone else takes turns. */
+function deco(kind,i){
+  const d=LOOK.deco;if(!d)return '';
+  const l=[].concat(d[kind]||d.any||[]);return l.length?`<div class="deco" aria-hidden="true">${l[(i||0)%l.length]}</div>`:'';
+}
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,12);
 const store={get(k){try{return JSON.parse(localStorage.getItem('hub.'+k))}catch(e){return null}},set(k,v){try{localStorage.setItem('hub.'+k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem('hub.'+k)}catch(e){}}};
 
@@ -475,12 +526,12 @@ function when(e,day){
 }
 
 /* ===== drawing ===== */
-const APPLE='<svg class="box" viewBox="0 0 34 34" aria-hidden="true"><path class="fr" d="M17 11c-4-4-12-2-12 7 0 8 6 13 12 11 6 2 12-3 12-11 0-9-8-11-12-7z"/><path d="M17 11c0-4 2-7 5-8"/><path class="ck" d="M11 19.500l4.500 4.500 7.500-8"/></svg>';
+const BOX='<svg class="box" viewBox="0 0 34 34" aria-hidden="true"><path class="fr" d="M17 11c-4-4-12-2-12 7 0 8 6 13 12 11 6 2 12-3 12-11 0-9-8-11-12-7z"/><path d="M17 11c0-4 2-7 5-8"/><path class="ck" d="M11 19.500l4.500 4.500 7.500-8"/></svg>';
 const evHtml=(e,day,c)=>{const i=D.events.indexOf(e);return `<button class="ev${!e.allDay&&e.end<Date.now()?' past':''}" style="${cv(c)}" data-act="event" data-i="${i}"><time>${esc(when(e,day))}</time><b>${esc(e.title)}</b>${e.location&&view==='day'?`<i>${esc(e.location)}</i>`:''}</button>`};
 function tkHtml({t,due,eve},c){
   const d=isDone(t,due),late=!d&&t.mode==='once'&&t.date&&t.date<due;
   const note=eve?'For tomorrow':late?'From '+fmt(t.date,{weekday:'short',month:'short',day:'numeric'}):'';
-  return `<div class="tk${d?' done':''}${popId===t.id?' pop':''}" style="${cv(c)}"><div class="tick" tabindex="0" role="checkbox" aria-checked="${d}" data-act="tick" data-id="${esc(t.id)}" data-day="${due}">${APPLE}${t.icon?`<span class="ic" aria-hidden="true">${esc(pic(t.icon))}</span>`:''}<span class="t">${esc(t.title)}${note?`<small${eve?' class="eve"':''}>${esc(note)}</small>`:''}</span></div><button class="ed" data-act="task" data-id="${esc(t.id)}" aria-label="Edit ${esc(t.title)}">⋯</button></div>`;
+  return `<div class="tk${d?' done':''}${popId===t.id?' pop':''}" style="${cv(c)}"><div class="tick" tabindex="0" role="checkbox" aria-checked="${d}" data-act="tick" data-id="${esc(t.id)}" data-day="${due}">${LOOK.tick||BOX}${t.icon?`<span class="ic" aria-hidden="true">${esc(pic(t.icon))}</span>`:''}<span class="t">${esc(t.title)}${note?`<small${eve?' class="eve"':''}>${esc(note)}</small>`:''}</span></div><button class="ed" data-act="task" data-id="${esc(t.id)}" aria-label="Edit ${esc(t.title)}">⋯</button></div>`;
 }
 function dinnerChip(d){
   const m=mealOn(d);
@@ -489,12 +540,12 @@ function dinnerChip(d){
 }
 function dayHtml(){
   const evs=eventsOn(cur),tks=tasksOn(cur),n=today(),sc=schoolOn(cur);
-  const col=(id,name,face,c)=>{
+  const col=(id,name,face,c,i)=>{
     const e=evs.filter(x=>{const w=whose(x);return id?w.includes(id):!w.length}),t=tks.filter(x=>x.who===id),sk=sc&&id&&P(id).school;
     const left=t.filter(x=>!isDone(x.t,x.due)).length;
-    return `<section class="col" style="${cv(c)}"><div class="top">${face?`<span class="av" aria-hidden="true">${esc(face)}</span>`:''}<h2>${esc(name)}</h2><span class="n">${t.length?(left?left+' to do':'All done ⭐'):''}</span></div><div class="body">${sk?`<p class="sch">${sc.day?`School: <b>Day ${sc.day}</b>`:`No school: <b>${esc(sc.off)}</b>`}</p>`:''}${id&&P(id).school?wearHtml(cur):''}${id?'':dinnerChip(cur)}${e.map(x=>evHtml(x,cur,c)).join('')}${t.map(x=>tkHtml(x,c)).join('')}${e.length||t.length||sk||!id?'':'<p class="empty">Nothing planned</p>'}<button class="addt" data-act="add" data-p="${esc(id||'')}">+ Add a task</button></div></section>`;
+    return `<section class="col" style="${cv(c)}"><div class="top">${id?deco(P(id).school?'kid':'any',D.people.slice(0,i).filter(p=>!p.school===!P(id).school).length):deco('all')}${face?`<span class="av" aria-hidden="true">${esc(face)}</span>`:''}<h2>${esc(name)}</h2><span class="n">${t.length?(left?left+' to do':'All done ⭐'):''}</span></div><div class="body">${sk?`<p class="sch">${sc.day?`School: <b>Day ${sc.day}</b>`:`No school: <b>${esc(sc.off)}</b>`}</p>`:''}${id&&P(id).school?wearHtml(cur):''}${id?'':dinnerChip(cur)}${e.map(x=>evHtml(x,cur,c)).join('')}${t.map(x=>tkHtml(x,c)).join('')}${e.length||t.length||sk||!id?'':'<p class="empty">Nothing planned</p>'}<button class="addt" data-act="add" data-p="${esc(id||'')}">+ Add a task</button></div></section>`;
   };
-  let h=`<div class="cols">${D.people.map(p=>col(p.id,p.name,pic(p.emoji),p.color)).join('')}${col(null,D.people.length?'Everyone':'Family','🏠',ALLC)}</div>`;
+  let h=`<div class="cols">${D.people.map((p,i)=>col(p.id,p.name,pic(p.emoji),p.color,i)).join('')}${col(null,D.people.length?'Everyone':'Family','🏠',ALLC)}</div>`;
   const up=[];
   for(let i=1;i<14&&up.length<4;i++){const d=add(n,i);for(const e of eventsOn(d))if(up.length<4&&!up.some(u=>u.e===e))up.push({e,d})}
   const sn=[];
@@ -516,16 +567,16 @@ function monthHtml(){
   return `<div class="month">${h}</div>`;
 }
 /* ===== weather, and what to put on a small person ===== */
-let W=store.get('weather');
+let W=store.get('weather'),wxAgain;
 async function weather(){
   if(W&&Date.now()-W.at<40*60e3)return;
   try{
     const g=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${PLACE.lat}&longitude=${PLACE.lon}&current=temperature_2m,apparent_temperature,weather_code&hourly=temperature_2m,apparent_temperature,precipitation_probability,rain,snowfall,snow_depth,weather_code&timezone=${encodeURIComponent(PLACE.zone)}&forecast_days=7`);
-    if(!g.ok)return;
+    if(!g.ok)throw 0;
     const j=await g.json();
-    if(!j.hourly||!j.hourly.time)return;
+    if(!j.hourly||!j.hourly.time)throw 0;
     W={at:Date.now(),now:j.current,h:j.hourly};store.set('weather',W);render();
-  }catch(e){} // the last forecast stays up until a new one arrives
+  }catch(e){clearTimeout(wxAgain);wxAgain=setTimeout(weather,60e3)} // the last forecast stays up until a new one arrives
 }
 const SKY=c=>c===0?'Clear':c<3?'Some cloud':c===3?'Cloudy':c<50?'Fog':c<58?'Drizzle':c===66||c===67||c===56||c===57?'Freezing rain':c<70?'Rain':c<80?'Snow':c<83?'Showers':c<87?'Flurries':'Thunderstorm';
 const deg=n=>(Math.round(n)<0?'−':'')+Math.abs(Math.round(n))+'°';
@@ -570,14 +621,15 @@ function skyNow(){
   const n=W&&W.now&&Date.now()-W.at<3*36e5?W.now:null,c=n?n.weather_code:0,k=document.documentElement.classList;
   put($('#wx'),n?`<b>${deg(n.temperature_2m)}</b> ${esc(SKY(c))}${Math.abs(n.apparent_temperature-n.temperature_2m)>=2?`, feels ${deg(n.apparent_temperature)}`:''}`:'');
   k.toggle('snowing',!!n&&(c>=70&&c<80||c===85||c===86));k.toggle('raining',!!n&&(c>=51&&c<70||c>=80&&c<85||c>=95));k.toggle('grey',!!n&&c>=3);
+  const i=n&&n.time?W.h.time.indexOf(n.time.slice(0,13)+':00'):-1;k.toggle('white',k.contains('snowing')||i>=0&&W.h.snow_depth[i]>=.02);
 }
 
 /* ===== food ===== */
 const mealOn=d=>(D.meals||[]).find(m=>m.id===d);
 function foodShell(){
-  return `<div class="cols two-up"><section class="col" style="${cv('#4E6528')}"><div class="top"><span class="av" aria-hidden="true">🛒</span><h2>Groceries</h2><span class="n" id="gn"></span></div><div class="body">
+  return `<div class="cols two-up"><section class="col" style="${cv('#4E6528')}"><div class="top">${deco('shop')}<span class="av" aria-hidden="true">🛒</span><h2>Groceries</h2><span class="n" id="gn"></span></div><div class="body">
     <form data-form="grocery" class="gadd"><input name="name" aria-label="Add to the grocery list" placeholder="Milk" maxlength="200" autocomplete="off" enterkeyhint="done"><button class="btn main">Add</button><p class="err" role="alert"></p></form><div id="glist"></div></div></section>
-    <section class="col" style="${cv('#A33350')}"><div class="top"><span class="av" aria-hidden="true">🍲</span><h2>Dinners</h2><span class="n"></span></div><div class="body" id="dinners"></div></section></div>`;
+    <section class="col" style="${cv('#A33350')}"><div class="top">${deco('dinner')}<span class="av" aria-hidden="true">🍲</span><h2>Dinners</h2><span class="n"></span></div><div class="body" id="dinners"></div></section></div>`;
 }
 function dinnersHtml(){
   const s=add(cur,-dow(cur));
@@ -586,7 +638,7 @@ function dinnersHtml(){
 }
 function groceriesHtml(){
   const todo=D.groceries.filter(x=>!x.done),got=D.groceries.filter(x=>x.done);
-  const row=x=>`<div class="tk gr${x.done?' done':''}" style="${cv('#4E6528')}"><div class="tick" tabindex="0" role="checkbox" aria-checked="${!!x.done}" data-act="gtick" data-id="${esc(x.id)}">${APPLE}<span class="t">${esc(x.name)}${x.from?`<small class="eve">${esc(x.from)}</small>`:''}</span></div>${x.done?'':`<a class="fly" href="${esc(FLYERS(x.name))}" target="_blank" rel="noopener" aria-label="See ${esc(plain(x.name))} in this week's flyers">Prices</a>`}</div>`;
+  const row=x=>`<div class="tk gr${x.done?' done':''}" style="${cv('#4E6528')}"><div class="tick" tabindex="0" role="checkbox" aria-checked="${!!x.done}" data-act="gtick" data-id="${esc(x.id)}">${LOOK.tick||BOX}<span class="t">${esc(x.name)}${x.from?`<small class="eve">${esc(x.from)}</small>`:''}</span></div>${x.done?'':`<a class="fly" href="${esc(FLYERS(x.name))}" target="_blank" rel="noopener" aria-label="See ${esc(plain(x.name))} in this week's flyers">Prices</a>`}</div>`;
   let h=AISLES.map(a=>{const l=todo.filter(x=>aisle(x.name)===a);return l.length?`<h3 class="ais">${a}</h3>${l.map(row).join('')}`:''}).join('');
   if(!todo.length)h='<p class="empty">Nothing to buy</p>';
   if(got.length)h+=`<div class="got"><h3 class="ais">In the basket</h3><button class="btn sm" data-act="gclear">Clear these</button></div>${got.map(row).join('')}`;
@@ -615,11 +667,18 @@ function render(){
     put($('#dinners'),dinnersHtml());put($('#glist'),groceriesHtml());
     const n=D.groceries.filter(x=>!x.done).length;$('#gn').textContent=n?n+' to buy':'';
   }
+  if(LOOK.stage)put($('#stage'),LOOK.stage(stageFacts()));else put($('#stage'),'');
   scrollTo(0,y);popId=null;
+}
+/* What a look may paint into its scene: tonight's dinner and the day's events, already made safe for the page. */
+function stageFacts(){
+  const m=mealOn(cur);
+  return {dinner:m?esc(m.title):'',len:m?m.title.length:0,events:eventsOn(cur).map(e=>{const w=whose(e)[0],p=w&&P(w);return {when:e.allDay?'All day':esc(tm(e.start)),what:esc(e.title),who:p?esc(p.name):'Everyone',color:esc(p?p.color:ALLC)}})};
 }
 function tickClock(){
   const n=new Date(),p=n.toLocaleTimeString('en-CA',{hour:'numeric',minute:'2-digit'}).match(/^(\S+)\s*(.*)$/);
   document.documentElement.classList.toggle('night',n.getHours()>=18||n.getHours()<7);
+  ['winter','spring','summer','autumn'].forEach((k,i)=>document.documentElement.classList.toggle(k,Math.floor((n.getMonth()+1)%12/3)===i));
   skyNow();
   put($('#clock'),esc(p[1])+(p[2]?`<small>${esc(p[2].replace(/\./g,''))}</small>`:''));
   $('#date').textContent=n.toLocaleDateString('en-CA',{weekday:'long',month:'long',day:'numeric'});
@@ -683,7 +742,7 @@ function personSheet(p){
   editing=p;const used=D.people.map(q=>q.color),x=p||{name:'',emoji:'',color:(COLORS.find(c=>!used.includes(c[0]))||COLORS[0])[0]};
   sheet(head(p?'Edit person':'Add')+(p?'':addTabs('person'))+`<form data-form="person">
   <label class="f"><span>Name</span><input name="name" required maxlength="40" value="${esc(x.name)}" autocomplete="off"></label>
-  <fieldset class="f"><legend>Colour</legend><div class="chips col8">${COLORS.map(([c,n])=>`<label style="${cv(c)}"><input type="radio" name="color" value="${c}" aria-label="${n}"${x.color===c?' checked':''}>✓</label>`).join('')}</div></fieldset>
+  <fieldset class="f"><legend>Colour</legend><div class="chips col8">${COLORS.map(([c,n])=>`<label style="--c:${c}"><input type="radio" name="color" value="${c}" aria-label="${n}"${x.color===c?' checked':''}>✓</label>`).join('')}</div></fieldset>
   <fieldset class="f"><legend>Picture</legend><div class="chips ico">${chip('radio','emoji','','<small>None</small>',!x.emoji)}${FACES.map(i=>chip('radio','emoji',i,pic(i),x.emoji===i)).join('')}</div></fieldset>
   <label class="sw"><input type="checkbox" name="school"${x.school?' checked':''}>Goes to an Upper Grand elementary school</label>
   <p class="err" role="alert"></p><div class="act">${p?delBtn('delperson','Remove person'):''}<button class="btn main">${p?'Save':'Add person'}</button></div></form>`);
@@ -772,6 +831,7 @@ async function shopSheet(id){
 }
 function settingsSheet(){
   sheet(head('Settings')+`<h3 class="sec" style="margin-top:0">People</h3>${D.people.map(p=>`<div class="row"><i class="dot" style="${cv(p.color)}"></i><span class="g">${esc(pic(p.emoji)+' '+p.name)}</span><button class="btn" data-act="person" data-id="${esc(p.id)}">Edit</button></div>`).join('')}<div class="row"><button class="btn" data-act="person">Add a person</button></div>
+  <h3 class="sec">Look</h3><p class="hint" style="margin-bottom:10px">Changes this device only.</p><div class="looks">${LOOKS.map(([k,n])=>`<button data-act="look" data-k="${k}" aria-pressed="${k===LOOK.name}"><img src="looks/${k}.jpg?v=${LOOKV}" alt="" width="240" height="180">${esc(n)}</button>`).join('')}</div>
   <h3 class="sec">Google calendars</h3><p class="hint">Choose which calendars show, and whose each one is. An event with someone's name in the title goes to that person.</p>
   <form data-form="cals" style="grid-gap:0">${D.calendars.map((c,i)=>`<div class="row"><label class="sw g"><input type="checkbox" name="show${i}"${c.show?' checked':''}><span>${esc(c.name)}</span></label><select name="who${i}" aria-label="Whose calendar is ${esc(c.name)}"><option value="">Everyone</option>${D.people.map(p=>`<option value="${esc(p.id)}"${c.personId===p.id?' selected':''}>${esc(p.name)}</option>`).join('')}</select></div>`).join('')}<p class="err" role="alert"></p><div class="act" style="margin-top:10px"><button class="btn main">Save calendars</button></div></form>
   <p class="hint" style="margin-top:18px">Weather for ${PLACE.name} by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a>.</p>
@@ -803,6 +863,10 @@ const ACT={
     else{seq++;const w=waiting();w[x.id]=x.done;store.set('ticks',w);store.set('cache',{D,lastSync,loadedKey});clearTimeout(soon);soon=setTimeout(refresh,900)}
     render()},
   gclear:()=>{const ids=D.groceries.filter(x=>x.done).map(x=>x.id);change('clearGroceries',{ids},()=>{D.groceries=D.groceries.filter(x=>!x.done)})},
+  look:b=>{const k=b.dataset.k;putOn(k).then(ok=>{
+    if(!ok){toast('That look could not load. Check the Wi-Fi.');return}
+    if(LOOK.name!==k)return; // another one was tapped since
+    store.set('look',k);render();document.querySelectorAll('.looks button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===k))})},
   settings:settingsSheet, close:closeDlg, retry:refresh,
   person:b=>personSheet(P(b.dataset.id)||null),
   task:b=>taskSheet(D.tasks.find(t=>t.id===b.dataset.id)),
@@ -971,6 +1035,12 @@ if(conn){store.set('conn',conn);
   // Keep the link in the address so "Add to Home Screen" carries the connection with it.
   history.replaceState(null,'',shareHash());
   const c=store.get('cache');if(c&&c.D){use(c.D);lastSync=c.lastSync;loadedKey=c.loadedKey}}
+const last=store.get('look');
+if(last&&last!=='burrow'&&LOOKS.some(l=>l[0]===last)){
+  // Wait a moment for the chosen look, so the burrow doesn't flash up first.
+  document.body.style.visibility='hidden';const show=()=>{document.body.style.visibility=''};
+  putOn(last).then(()=>{render();show()});setTimeout(show,2000);
+}
 render();refresh();awake();weather();
 window.hubStarted=true;
 })();
