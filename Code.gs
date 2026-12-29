@@ -139,7 +139,7 @@ var ACTIONS = {
       } catch (err) { problems.push(c.name); }
     });
     cals.forEach(function (c) { delete c.obj; });
-    return { version: 2, people: load_('p:', all), tasks: load_('t:', all), calendars: cals, events: events, problems: problems };
+    return { version: 3, people: load_('p:', all), tasks: load_('t:', all), meals: load_('m:', all), groceries: load_('g:', all), calendars: cals, events: events, problems: problems };
   },
 
   savePerson: function (a) {
@@ -198,6 +198,43 @@ var ACTIONS = {
   },
 
   deleteTask: function (a) { PropertiesService.getScriptProperties().deleteProperty('t:' + id_(a.id)); },
+
+  // One dinner a night, stored under its date.
+  saveMeal: function (a) {
+    var p = PropertiesService.getScriptProperties(), day = ymd_(date_(a.date)), title = str_(a.title, 200);
+    if (!title) throw new Error('What is for dinner?');
+    save_('m:', { id: day, title: title, recipe: /^[a-z0-9-]{1,120}$/.test(a.recipe || '') ? a.recipe : null });
+    var cutoff = ymd_(new Date(Date.now() - 60 * 86400000));
+    Object.keys(p.getProperties()).forEach(function (k) { if (k.indexOf('m:') === 0 && k.slice(2) < cutoff) p.deleteProperty(k); });
+  },
+
+  deleteMeal: function (a) { PropertiesService.getScriptProperties().deleteProperty('m:' + ymd_(date_(a.date))); },
+
+  addGroceries: function (a) {
+    var out = {};
+    (a.items || []).slice(0, 80).forEach(function (x) {
+      var name = str_(x.name, 200), id = id_(x.id);
+      if (name) out['g:' + id] = JSON.stringify({ id: id, name: name, from: str_(x.from, 120), done: false, order: +x.order || 0 });
+    });
+    PropertiesService.getScriptProperties().setProperties(out);
+  },
+
+  tickGroceries: function (a) {
+    var p = PropertiesService.getScriptProperties(), all = p.getProperties(), out = {};
+    (a.items || []).slice(0, 200).forEach(function (x) {
+      var k = 'g:' + id_(x.id);
+      if (!all[k]) return; // cleared on another device
+      var o = JSON.parse(all[k]);
+      o.done = !!x.done;
+      out[k] = JSON.stringify(o);
+    });
+    p.setProperties(out);
+  },
+
+  clearGroceries: function (a) {
+    var p = PropertiesService.getScriptProperties();
+    (a.ids || []).slice(0, 200).forEach(function (id) { p.deleteProperty('g:' + id_(id)); });
+  },
 
   saveCalendars: function (a) {
     var out = {};

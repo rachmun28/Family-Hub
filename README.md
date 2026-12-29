@@ -61,6 +61,23 @@ The dates come from the board's Elementary Cycle Day Calendar for 2026-27, which
 - **After it's done:** stays on the screen until someone does it, then comes back a set number of days later.
 - **Taking turns:** pick two or more people. The turn changes each time the chore's week comes around, or each time an "After it's done" chore is ticked.
 
+## Dinners and groceries
+
+The **Food** tab holds both. Tap a day to plan a dinner: type anything, or pick from the Munro Family Recipes. Picking a recipe offers its ingredients for the grocery list, with common staples left unticked.
+
+- The recipes are read from the `Family-Recipes` site next door, so new recipes there appear here too.
+- Ticks made in a store with no signal are kept on that phone and sent when it's back online.
+- **Prices** opens this week's Guelph flyers for that item on Flipp. It shows advertised deals, not every shelf price, and it isn't shown on very old iPads.
+- Planned dinners are kept for 60 days.
+
+## Weather and what to wear
+
+Anyone with school days turned on gets a coat and sweater level at the top of their day. After 3 pm it shows tomorrow's. It goes by the coldest "feels like" between 8 am and 4 pm.
+
+The levels are a starting point, not official advice. To make them warmer or cooler, change the first number in each row of `LAYERS` in `index.html`. To move the forecast and flyers to another town, change `PLACE`.
+
+The forecast is from [Open-Meteo.com](https://open-meteo.com/), which is free for personal use.
+
 ## Updating
 
 1. **App:** upload the new `index.html` to GitHub, replacing the old one. If the `fonts` folder isn't there yet, upload it too.
