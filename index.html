@@ -301,6 +301,78 @@ dialog.cook{max-width:none;width:100%;height:100%;max-height:none;border:0;borde
 @media(prefers-reduced-motion:no-preference){.tk.pop .box{animation:pop .35s}@keyframes pop{50%{transform:scale(1.45)}}}
 @media(min-width:901px) and (max-width:1120px){.tk .tick{gap:7px}.tk .ic{font-size:23px}.tk .ed{width:30px}}
 @media(min-width:901px) and (max-width:1120px){header{gap:8px}header .btn{padding:0 14px}#views button{padding:0 13px}}
+/* Fit: on a tablet or bigger, everything stays on one screen. Script sets the exact height, then .d1 and .d2 tighten a busy day. */
+.fit body{overflow:hidden;min-height:0;padding-top:10px}
+.fit main{position:static;padding-bottom:0}.fit .cols,.fit .week,.fit .month{position:relative;z-index:1}
+.fit header{margin-bottom:22px;gap:8px;flex-wrap:nowrap}
+.fit header .btn{padding:0 14px}.fit #views button{padding:0 13px}
+.fit .nav{position:absolute;z-index:3;left:20px;top:10px;margin:0}
+.fit .v-day header{margin-bottom:calc(var(--fx,170px) - 56px)}
+.fit #garland{height:44px}
+.fit #banner{padding:6px 14px;margin-bottom:10px}.fit #banner .btn{min-height:38px}
+.fit .cols,.fit .week{display:flex;box-sizing:border-box;grid-gap:0;gap:0}
+.fit .cols{padding:4px 4px 8px}
+.fit .cols>*,.fit .week>*{flex:1 1 0;min-width:0;min-height:0;height:100%}
+.fit .cols>*+*{margin-left:14px}.fit .week>*+*{margin-left:8px}
+.fit .col{padding:8px;border-radius:50% 50% 12px 12px/60px 60px 12px 12px}
+.fit .col>.top{min-height:0;padding:3px 8px 6px;flex:none}
+.fit .top .av{display:inline;font-size:22px;margin-right:5px}.fit .top h2{display:inline;font-size:25px}.fit .top .n{font-size:14px;min-height:17px;line-height:17px}
+.fit .body{flex:1 1 0;min-height:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:8px;gap:6px;font-size:17px}
+.fit .body>*{flex:none}
+.fit .more .body{box-shadow:inset 0 -16px 12px -12px rgba(40,20,8,.4)}
+.fit .v-food .cols>*{flex:3 1 0}.fit .v-food .cols>*+*{flex:4 1 0}
+.fit .wd{overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:7px;gap:5px}.fit .wd>*{flex:none}
+.fit .md{min-height:0;height:var(--rh,96px);padding:4px 6px;gap:2px}.fit .md .p{font-size:14px;line-height:1.2}.fit .month{align-content:start}
+.fit .month .h{height:20px;line-height:20px}
+.fit .next{position:relative;z-index:1;margin:0 -20px;padding:0 24px;height:38px;min-height:0;line-height:32px;overflow:hidden;font-size:16px;border-top-width:4px;gap:0 20px}.fit .next h3{font-size:20px;line-height:32px}
+.fit .next>*{white-space:nowrap}
+.fit .tk{min-height:46px;border-bottom-width:1px}.fit .tk .tick{gap:7px;padding:2px 0 3px}.fit .tk .box{width:30px;height:30px}.fit .tk .ic{font-size:21px}.fit .tk .ed{width:28px}.fit .tk .t small{font-size:14px}
+.fit .ev{padding:6px 10px}.fit .ev time,.fit .ev i{font-size:15px}.fit .ev.din{padding:0}.fit .ev.din.none{padding:6px 10px;min-height:40px}.fit .din>button:first-child{padding:6px 10px;min-height:42px}.fit .btn.sm{min-height:38px}
+.fit .sch{padding:4px 8px}.fit .star{padding:5px 10px 7px;font-size:16px}.fit .star .sbar{margin-top:5px;height:9px}
+.fit .addt{min-height:36px}.fit .wide{min-height:38px}.fit .empty{padding:2px 8px}
+.fit .wear{padding:5px 6px 6px;font-size:14px}.fit .wear h3{font-size:18px}.fit .wear .xt{margin-top:3px}
+.fit .fits{margin:3px 0 0}.fit .fits svg{width:32px;height:32px;margin-bottom:0}.fit .pips{margin-top:3px}.fit .pips i{width:9px;height:9px}
+.fit .going .wear{display:none}
+.fit .duty{padding:0 2px 3px 10px}.fit .duty .hd{font-size:15px}.fit .duty .hd button{width:36px;min-height:28px;line-height:24px}.fit .duty .jb{min-height:36px;padding:7px 0 4px}.fit .duty .hm{font-size:15px;padding:4px 0 1px}
+.fit .carts{padding:6px 8px 8px;font-size:16px}.fit .carts .row2{margin:3px 0 5px}.fit .carts svg{width:26px;height:31px}.fit .carts .row2 span{font-size:14px;line-height:1.1}
+.fit .go{padding:7px 14px 9px;margin-bottom:8px;border-width:3px;border-radius:16px}.fit .go h2{font-size:25px}.fit .go .bar{height:7px;margin:4px 0 7px}
+.fit .rdy{margin-bottom:-6px}.fit .rdy div{min-height:40px;line-height:36px;padding:0 9px;margin:0 3px 6px;font-size:15.5px}
+.fit .going .sch{display:none}.fit.lk-hill .going .deco svg,.fit.lk-hill .short .deco svg{height:44px}.fit .short{--fx:156px}
+.lk-hearth .month .h,.lk-hill .month .h,.lk-dresser .month .h{color:#FFE9BF}
+.fit .cheer{min-height:0;padding:7px 14px;margin-bottom:8px;font-size:25px}
+.fit .ml{min-height:54px}.fit .ml .mn{min-height:46px;font-size:18px}
+.fit .d1 .body{gap:4px;padding:6px 7px;font-size:16px}.fit .d1 .tk{min-height:40px}.fit .d1 .ev{padding:4px 9px}.fit .d1 .ev i{display:none}.fit .d1 .ev.din{padding:0}.fit .d1 .din>button:first-child{min-height:38px;padding:4px 9px}.fit .d1 .addt{min-height:32px}.fit .d1 .wide{min-height:36px}.fit .d1 .duty .jb{min-height:32px;padding:5px 0 3px}
+.fit .d1 .fits svg{display:none}.fit .d1 .wear p{font-size:13.5px}
+.fit .d1 .star{display:flex;align-items:center;justify-content:space-between}.fit .d1 .star .sbar{display:none}
+.fit .d2 .body{gap:3px;font-size:15px}.fit .d2 .tk{min-height:36px}.fit .d2 .tk .box{width:26px;height:26px}.fit .d2 .tk .ic{font-size:18px}.fit .d2 .sch{padding:2px 8px}.fit .d2 .pips{display:none}.fit .d2 .ev time{display:inline;margin-right:5px;font-size:14px}.fit .d2 .fits{margin:1px 0 0}.fit .d2 .duty .jb{min-height:27px;padding:3px 0 1px}.fit .d2 .duty .hd button{min-height:22px;line-height:18px}.fit .d2 .din>button:first-child,.fit .d2 .ev.din.none{min-height:32px}
+.fit .d1 .carts{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;text-align:left;padding:5px 6px 5px 9px;font-size:14px}.fit .d1 .carts .row2{order:3;width:100%;margin:2px 0 0;justify-content:flex-start}.fit .d1 .carts .row2 span{margin:0 10px 0 0}.fit .d1 .carts svg{display:none}.fit .d1 .carts .btn{width:auto;padding:0 7px;min-height:32px;font-size:13px}
+.ft{margin-top:auto}.ft .addt{width:100%}.fit .ft{display:flex;align-items:center}.fit .ft .wide,.fit .ft .addt{flex:1 1 0;width:auto;min-width:0;padding:0 5px;margin:0;font-size:15px;text-align:center;white-space:nowrap}.fit .d2 .ft button{font-size:13.5px}
+.fit .slim .tk .ic{display:none}.fit .slim .tk .ed{width:20px}.fit .slim .tk .tick{gap:5px}.fit .slim .body{font-size:15.5px;padding:6px}.fit .slim .top h2{font-size:21px}.fit .slim .ft{display:block}.fit .slim .ft button{display:block;width:100%}.fit .slim .cols>*+*{margin-left:9px}
+/* the burrow at this height */
+.fit #sign{left:20px;top:62px;width:236px;padding:6px 8px;border-width:4px;border-radius:26px}
+.fit #clock{font-size:44px}.fit #clock small{font-size:20px}.fit #sign b{font-size:20px}.fit #sign span{font-size:12px;line-height:1;display:block}.fit #sign span:empty{display:none}
+.fit #beam{height:104px}
+.fit #porthole{left:50%;margin-left:-78px;top:56px;width:156px;height:112px}
+.fit #wx{left:50%;margin-left:-64px;top:139px;height:27px;line-height:24px;font-size:15px;padding:0 11px}
+.fit #shelf{right:250px;top:62px;width:136px;height:98px}
+.fit #hearth{right:44px;top:58px;width:126px;height:206px}
+.fit .v-week #scene,.fit .v-month #scene,.fit .v-food #scene{height:66px;border-bottom-width:5px}
+/* the other looks: script zooms the scene out, these place the words */
+.ms .solo{display:none!important}
+.fit.lk #sign{left:24px;top:60px;width:auto;margin:0;padding:0;border-width:0}
+.fit.lk #clock{font-size:54px;line-height:.95}.fit.lk #clock small{font-size:20px}.fit.lk #sign b{font-size:20px;line-height:1.15}
+.fit.lk #wx{left:50%;margin:0 0 0 var(--wxx,150px);top:64px;width:180px;font-size:15px;height:auto;line-height:1.15;padding:0}.fit.lk #wx b{font-size:32px}
+@media(max-width:900px){
+ .fit header .btn{padding:0 11px}.fit #views button{padding:0 9px}.fit header,.fit .nav{font-size:16px}.fit .nav h1{font-size:20px}.fit .nav .btn{min-width:38px;padding:0 9px}
+ .fit .v-day header{margin-bottom:calc(var(--fx,170px) - 12px)}
+ .fit #sign{top:106px}.fit #porthole{top:100px}.fit #wx{top:183px}.fit #hearth{top:102px;right:20px}.fit #beam{height:120px}
+ .fit.lk #scene .sc,.fit.lk #stage{top:44px}.fit.lk #sign{top:104px}.fit.lk #wx{top:108px}
+ .fit .cols>*+*{margin-left:10px}.fit .v-day .cols .col{padding-left:6px;padding-right:6px}.fit .v-day .body{padding:6px}
+ .fit .v-day .tk .ed{width:20px}.fit .v-day .tk .tick{gap:5px}
+ .fit .week{display:block}.fit .week>*{height:calc((100% - 36px)/7);min-height:0;flex-direction:row;flex-wrap:wrap;align-content:flex-start;padding-left:84px}.fit .week>*+*{margin:6px 0 0}.fit .wd .ev{width:auto}.fit .wd>*{margin-right:12px}
+ .fit .v-day .tk .ic{display:none}.fit .v-day .body{font-size:16px}.fit .v-day .top h2{font-size:22px}.fit.lk-garden .v-day .top .av,.fit.lk-map .v-day .top .av{display:none}.fit.lk-door .v-day .col>.top{padding-left:50px}.fit.lk-door .v-day .deco{width:52px}.fit.lk-door .v-day .top h2{font-size:20px}.fit .v-day .top .n{font-size:13px}
+ .fit .v-day .duty{padding-left:7px}.fit .v-day .duty .jb b{margin-left:3px}.fit .v-day .ft{display:block}.fit .v-day .ft button{display:block;width:100%}.fit .v-day .d2 .ft{display:flex}
+ .fit.lk-hall .v-day .cols .ic{display:inline}}
 /* older iPads */
 .nodlg dialog{display:none}
 .nodlg dialog[open]{display:block;position:fixed;top:16px;left:50%;transform:translateX(-50%);margin:0;z-index:5;box-shadow:0 0 0 2000px rgba(45,24,10,.6);-webkit-overflow-scrolling:touch}
@@ -314,6 +386,7 @@ dialog.cook{max-width:none;width:100%;height:100%;max-height:none;border:0;borde
 .nogap .got>*{margin-bottom:0}
 .nogap .chips>*,.nogap .act>*{margin-bottom:8px}
 .nogap .chips>*{margin-right:8px}
+.nogap.fit .body>*,.nogap.fit .wd>*{margin-bottom:6px}.nogap.fit .d1 .body>*{margin-bottom:4px}.nogap.fit .d2 .body>*{margin-bottom:3px}.nogap.fit .addt{margin-bottom:0}
 .nogap .next>*,.nogap #banner>*{margin-right:20px}
 .nogap .sw::before{margin-right:12px}
 </style>
@@ -380,7 +453,7 @@ const SCHOOL=[{first:'2026-09-08',last:'2027-06-29',off:[
   ['2026-10-12','Thanksgiving'],['2026-10-26','PA day'],['2026-11-27','PA day'],['2026-12-21','Winter break','2027-01-01'],
   ['2027-01-29','PA day'],['2027-02-15','Family Day'],['2027-03-15','March break','2027-03-19'],['2027-03-26','Good Friday'],
   ['2027-03-29','Easter Monday'],['2027-05-24','Victoria Day'],['2027-06-04','PA day']]}];
-const VERSION=4, LOOKV=1;
+const VERSION=4, LOOKV=2;
 /* The town, for the weather and the flyers. The postal code is City Hall's. */
 const PLACE={name:'Guelph',lat:43.55,lon:-80.25,zone:'America/Toronto',post:'N1H3A1'};
 /* The family recipe site, on the same GitHub Pages address as this app. */
@@ -417,6 +490,39 @@ function dress(o){
   if(o!==BURROW)h.classList.add('lk','lk-'+o.name);
   l.textContent=o.css||'';$('#art').innerHTML=o.scene;$('meta[name=theme-color]').content=o.color;
 }
+/* Keep the whole hub on one screen, whatever is on today. */
+function fitScreen(){
+  const h=document.documentElement,b=document.body,on=h.classList.contains('fit'),sc=$('#art .sc');
+  if(sc){ // the look's scene: zoom out and show more to each side instead of cutting it off
+    const vb=sc._vb||(sc._vb=sc.getAttribute('viewBox')),H=+vb.split(' ')[3],k=LOOK.fit;
+    if(on&&view==='day'&&k){
+      const kx=LOOK.wide?innerWidth/1024:k,w=innerWidth/kx;
+      sc.setAttribute('viewBox',`${(512-w/2).toFixed(1)} 0 ${w.toFixed(1)} ${H}`);sc.style.height=Math.round(H*k)+'px';
+    if(!sc._ms){ // a mirrored copy on either side, so wide scenery carries on
+        sc._ms=1;const g=sc.querySelector('.sg');
+        ['scale(-1 1)','translate(2048 0) scale(-1 1)'].forEach(t=>{const c=g.cloneNode(true);c.setAttribute('transform',t);c.setAttribute('class','ms');Array.from(c.querySelectorAll('defs')).forEach(d=>d.remove());sc.insertBefore(c,g)});
+      }
+      $('#scene').style.height=Math.round(H*k)+(innerWidth<=900?44:0)+'px';
+    }else if(sc.getAttribute('viewBox')!==vb||sc.style.height){sc.setAttribute('viewBox',vb);sc.style.height='';$('#scene').style.height=''}
+  }
+  else $('#scene').style.height='';
+  const el=$('#main .cols')||$('#main .week')||$('#main .month');
+  if(!el)return;
+  if(!on){el.style.height='';b.style.height='';return}
+  b.style.height=innerHeight+'px';
+  const nx=$('#main .next'),over=e=>e.scrollHeight>e.clientHeight+2;
+  const size=()=>{el.style.height=Math.max(200,Math.floor(innerHeight-el.getBoundingClientRect().top-scrollY-(nx?nx.offsetHeight:view==='day'?0:10)))+'px'};
+  size();if(view==='month')el.style.setProperty('--rh',Math.floor((parseInt(el.style.height,10)-20-36)/6)+'px');
+  if(view!=='day')return;
+  // Tighten only the columns that need it. In a look with rows, they all share the height.
+  const cols=Array.from(el.querySelectorAll('.col'));b.classList.toggle('slim',LOOK.name!=='hall'&&el.clientWidth/cols.length<185);
+  const set=(c,k)=>{c.classList.remove('d1','d2');if(k)c.classList.add('d1');if(k>1)c.classList.add('d2')};
+  if(LOOK.name==='hall'){[0,1,2].some(k=>{cols.forEach(c=>set(c,k));return !over(el)});return}
+  cols.forEach(c=>{const x=c.querySelector('.body');[0,1,2].some(k=>{set(c,k);return !over(x)});c.classList.toggle('more',over(x))});
+}
+const roomy=()=>innerWidth>700&&innerHeight>540;
+let sized;
+addEventListener('resize',()=>{clearTimeout(sized);sized=setTimeout(render,150)});
 /* Resolves true once the look is on, false if its file couldn't be fetched. */
 function putOn(n){
   wanted=n;
@@ -752,7 +858,7 @@ function dayHtml(){
   const col=(id,name,face,c,i)=>{
     const e=evs.filter(x=>{const w=whose(x);return id?w.includes(id):!w.length}),t=tks.filter(x=>x.who===id),sk=sc&&id&&P(id).school;
     const left=t.filter(x=>!isDone(x.t,x.due)).length;
-    return `<section class="col" style="${cv(c)}"><div class="top">${id?deco(P(id).school?'kid':'any',D.people.slice(0,i).filter(p=>!p.school===!P(id).school).length):deco('all')}${face?`<span class="av" aria-hidden="true">${esc(face)}</span>`:''}<h2>${esc(name)}</h2><span class="n">${t.length?(left?left+' to do':'All done ⭐'):''}</span></div><div class="body">${sk?`<p class="sch">${sc.day?`School: <b>Day ${sc.day}</b>`:`No school: <b>${esc(sc.off)}</b>`}</p>`:''}${id?starHtml(P(id)):cartsHtml()}${id&&P(id).school?wearHtml(cur):''}${id?'':dinnerChip(cur)+dutyHtml()}${e.map(x=>evHtml(x,cur,c)).join('')}${t.map(x=>tkHtml(x,c)).join('')}${e.length||t.length||sk||!id?'':'<p class="empty">Nothing planned</p>'}${id?'':OUTBTN}<button class="addt" data-act="add" data-p="${esc(id||'')}">+ Add a task</button></div></section>`;
+    return `<section class="col" style="${cv(c)}"><div class="top">${id?deco(P(id).school?'kid':'any',D.people.slice(0,i).filter(p=>!p.school===!P(id).school).length):deco('all')}${face?`<span class="av" aria-hidden="true">${esc(face)}</span>`:''}<h2>${esc(name)}</h2><span class="n">${t.length?(left?left+' to do':'All done ⭐'):''}</span></div><div class="body">${sk?`<p class="sch">${sc.day?`School: <b>Day ${sc.day}</b>`:`No school: <b>${esc(sc.off)}</b>`}</p>`:''}${id?starHtml(P(id)):cartsHtml()}${id&&P(id).school?wearHtml(cur):''}${id?'':dinnerChip(cur)+dutyHtml()}${e.map(x=>evHtml(x,cur,c)).join('')}${t.map(x=>tkHtml(x,c)).join('')}${e.length||t.length||sk||!id?'':'<p class="empty">Nothing planned</p>'}${id?'':'<div class="ft">'+OUTBTN}<button class="addt" data-act="add" data-p="${esc(id||'')}">+ Add a task</button>${id?'':'</div>'}</div></section>`;
   };
   const f=cur===n?feast(n):{};
   let h=(f.say?`<button class="cheer" data-act="cheer">${esc(f.say)}</button>`:'')+goHtml()+`<div class="cols">${D.people.map((p,i)=>col(p.id,p.name,pic(p.emoji),p.color,i)).join('')}${col(null,D.people.length?'Everyone':'Family','🏠',ALLC)}</div>`;
@@ -822,7 +928,7 @@ function wearHtml(day){
   // After school, today's clothes no longer matter, so look ahead to the morning.
   const late=day===today()&&new Date().getHours()>=15,d=late?add(day,1):day,w=d<today()?null:wear(d);
   if(!w)return '';
-  return `<div class="wear"><h3>${late?'Wear tomorrow':day===today()?'Wear today':'What to wear'}</h3><p>Feels like ${deg(w.cold)} at coldest, high of ${deg(w.high)}</p>
+  return `<div class="wear"><h3>${late?'Wear tomorrow':day===today()?'Wear today':'What to wear'}</h3><p>Feels like ${deg(w.cold)}, high of ${deg(w.high)}</p>
   <div class="fits"><div class="${w.coatPic?'on':''}"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M15 6l7 5 7-5 8 5 4 17-6 2-3-8v17H12V22l-3 8-6-2 4-17z"/><path class="ln" d="M22 12v27M16 28h2M26 28h2"/></svg><b>${esc(w.coatName)}</b>${pips(w.coatPic,3)}</div>
   <div class="${w.knit?'on':''}"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M15 8c4 4 10 4 14 0l8 4 4 16-6 2-3-8v15H12V22l-3 8-6-2 4-16z"/><path class="ln" d="M12 25l4-3 4 3 4-3 4 3 4-3M12 33h20"/></svg><b>${esc(w.knitName)}</b>${pips(w.knit,2)}</div></div>
   ${w.extras.length?`<p class="xt">${esc(w.extras.join(', ').replace(/^./,m=>m.toUpperCase()))}</p>`:''}${w.note?`<p>${esc(w.note)}</p>`:''}</div>`;
@@ -861,7 +967,9 @@ function groceriesHtml(){
 function put(el,h){if(el._h!==h){el.innerHTML=h;el._h=h}}
 function render(){
   tickClock();
-  if(!conn&&!sample){document.body.className='v-hello';$('#head').hidden=$('#sign').hidden=true;put($('#banner'),'');put($('#main'),helloHtml());return}
+  document.documentElement.classList.toggle('fit',roomy()&&!!(conn||sample));
+  if(!conn&&!sample){document.body.className='v-hello';document.body.style.height='';fitScreen();$('#head').hidden=$('#sign').hidden=true;put($('#banner'),'');put($('#main'),helloHtml());return}
+  const rolled=Array.from(document.querySelectorAll('#main .body,#main .wd,#main .cols')).map(e=>e.scrollTop),was=render.shown;render.shown=view+cur;
   document.body.className='v-'+view;$('#head').hidden=$('#sign').hidden=false;
   document.querySelectorAll('#views button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===view));
   let b='';
@@ -883,7 +991,13 @@ function render(){
   }
   if(LOOK.stage)put($('#stage'),LOOK.stage(stageFacts()));else put($('#stage'),'');
   decorate();
-  scrollTo(0,y);popId=null;
+  document.body.classList.toggle('short',innerHeight<700);
+  document.body.classList.toggle('going',!!$('#main .go'));
+  fitScreen();
+  if(was===render.shown)document.querySelectorAll('#main .body,#main .wd,#main .cols').forEach((e,i)=>{if(rolled[i]&&e.scrollTop!==rolled[i])e.scrollTop=rolled[i]});
+  const typing=document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
+  if(!document.documentElement.classList.contains('fit'))scrollTo(0,y);else if(!typing)scrollTo(0,0);
+  popId=null;
 }
 /* What a look may paint into its scene: tonight's dinner and the day's events, already made safe for the page. */
 function stageFacts(){

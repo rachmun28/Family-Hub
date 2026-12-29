@@ -112,6 +112,10 @@ The forecast is from [Open-Meteo.com](https://open-meteo.com/), which is free fo
 1. **App:** upload the new `index.html` to GitHub, replacing the old one. Upload the `fonts` and `looks` folders too if they changed.
 2. **Script:** paste the new `Code.gs` over the old one and save. Then choose **Deploy > Manage deployments**, the pencil, **New version**, **Deploy**. This keeps the same address and key.
 
+## Fitting the screen
+
+On a tablet or computer, the whole hub stays on one screen. A busy day tightens its own column first, and scrolls inside that column only if it still doesn't fit. On an iPad, open it from the Home Screen icon: Safari's address bar takes up space. Phones scroll as usual.
+
 ## Looks
 
 **Settings > Look** has nine: Cosy Burrow, Hearthlight, Garden Door, Painted Dresser, Under the Hill, Hillside Garden, Silver Wood, Mountain Hall and Traveller's Map. The choice is remembered on that device only, so the iPad and each phone can differ.
