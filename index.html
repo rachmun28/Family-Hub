@@ -453,7 +453,7 @@ const SCHOOL=[{first:'2026-09-08',last:'2027-06-29',off:[
   ['2026-10-12','Thanksgiving'],['2026-10-26','PA day'],['2026-11-27','PA day'],['2026-12-21','Winter break','2027-01-01'],
   ['2027-01-29','PA day'],['2027-02-15','Family Day'],['2027-03-15','March break','2027-03-19'],['2027-03-26','Good Friday'],
   ['2027-03-29','Easter Monday'],['2027-05-24','Victoria Day'],['2027-06-04','PA day']]}];
-const VERSION=4, LOOKV=3;
+const VERSION=4, LOOKV=4;
 /* The town, for the weather and the flyers. The postal code is City Hall's. */
 const PLACE={name:'Guelph',lat:43.55,lon:-80.25,zone:'America/Toronto',post:'N1H3A1'};
 /* The family recipe site, on the same GitHub Pages address as this app. */
@@ -480,7 +480,8 @@ const light=c=>'#'+[1,3,5].map(i=>Math.round(parseInt(c.slice(i,i+2),16)*.45+140
 const cv=k=>{const c=LOOK.dark?light(k):k;return `--c:${c};--t:${c}24;--d:${c}57;--w:${pale(c)};--l:${light(k)}`};
 /* ===== looks =====
    Cosy Burrow is built in. The others load from the looks folder when they are chosen. */
-const LOOKS=[['burrow','Cosy Burrow'],['hearth','Hearthlight'],['door','Garden Door'],['dresser','Painted Dresser'],['hill','Under the Hill'],['garden','Hillside Garden'],['silver','Silver Wood'],['hall','Mountain Hall'],['map','Traveller\'s Map']];
+const LOOKS=[['burrow','Cosy Burrow'],['hearth','Hearthlight'],['door','Garden Door'],['dresser','Painted Dresser'],['hill','Under the Hill'],['garden','Hillside Garden'],['silver','Silver Wood'],['hall','Mountain Hall'],['map','Traveller\'s Map'],
+  ['midnight','Midnight Glass'],['forest','Enchanted Forest'],['dusk','Storybook Dusk'],['rose','Rose Garden'],['meadow','Meadow Burrow'],['cafe','Bookshop Café'],['winter','Winter Court'],['lagoon','Moonlit Lagoon'],['lavender','Lavender Fields'],['autumn','Autumn Court']];
 const BURROW={name:'burrow',scene:$('#art').innerHTML,color:'#7A4A26'},GOT={};
 let LOOK=BURROW,wanted='burrow';
 window.hubLook=(n,o)=>{o.name=n;GOT[n]=o};

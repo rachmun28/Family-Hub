@@ -118,7 +118,7 @@ On a tablet or computer, the whole hub stays on one screen. A busy day tightens 
 
 ## Looks
 
-**Settings > Look** has nine: Cosy Burrow, Hearthlight, Garden Door, Painted Dresser, Under the Hill, Hillside Garden, Silver Wood, Mountain Hall and Traveller's Map. The choice is remembered on that device only, so the iPad and each phone can differ.
+**Settings > Look** has nineteen. The first nine are Cosy Burrow, Hearthlight, Garden Door, Painted Dresser, Under the Hill, Hillside Garden, Silver Wood, Mountain Hall and Traveller's Map. The other ten match the looks in Home Hub, NutriLog, Daily Move and Tracker: Midnight Glass, Enchanted Forest, Storybook Dusk, Rose Garden, Meadow Burrow, Bookshop Café, Winter Court, Moonlit Lagoon, Lavender Fields and Autumn Court. The choice is remembered on that device only, so the iPad and each phone can differ.
 
 - Scenes with a window or sky follow the time of day and the weather. The tree in Under the Hill changes with the seasons.
 - Painted Dresser shows tonight's dinner on a plate. Traveller's Map puts the day's first four events along the road.
